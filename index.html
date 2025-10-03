@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+    <div class="start-screen">
+        <div class="card">
+            <h1>Task Manager</h1>
+            <div class="buttons">
+                <button onclick="showSection('create')">Create Task</button>
+                <button onclick="showSection('all')">Show All Tasks</button>
+                <button onclick="showSection('completed')">Completed Tasks</button>
+                <button onclick="showSection('timer')">Quick Session</button>
+            </div>
+            <div class="dark-mode-container">
+                <label>Dark Mode
+                    <input type="checkbox" id="darkModeToggle">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-screen hidden">
+        <div id="createSection" class="section hidden">
+            <h2>Create Task</h2>
+            <form id="taskForm">
+                <label>Task: 
+                    <input type="text" id="taskInput" required>
+                </label>
+                <label>Date: 
+                    <input type="date" id="taskDate" max="9999-12-31">
+                </label>
+                <label>Time: 
+                    <input type="time" id="taskTime">
+                </label>
+                <label>Primary: 
+                    <select id="taskPrimary">
+                        <option>High</option>
+                        <option selected>Medium</option>
+                        <option>Low</option>
+                    </select>
+                </label>
+                <label>Secondary Priority (1-10): 
+                    <input type="number" id="taskSecondary" min="1" max="10" value="5">
+                </label>
+                <button type="submit">Add Task</button>
+                <button type="button" onclick="goBack()">Back</button>
+            </form>
+        </div>
+
+        <div id="allSection" class="section hidden">
+            <h2>All Tasks</h2>
+            <ul id="taskList"></ul>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="completedSection" class="section hidden">
+            <h2>Completed Tasks</h2>
+            <ul id="completedList"></ul>
+            <button onclick="goBack()">Back</button>
+        </div>
+
+        <div id="timerSection" class="section hidden">
+            <h2>Quick Session</h2>
+            <div class="timer">
+                <input type="number" id="timerMinutes" placeholder="Minutes">
+                <input type="number" id="timerSeconds" placeholder="Seconds">
+                <button id="startPauseBtn">Start</button>
+                <div id="timerDisplay">00:00</div>
+            </div>
+            <button onclick="goBack()">Back</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
